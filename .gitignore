@@ -6,6 +6,26 @@ build
 dist
 .DS_Store
 
+# python cache
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# boltz cache
+boltz_cache/
+
+# PREDICTIONS pdb files
+PREDICTIONS/
+*.cif
+*.pdb
+*.pdb.gz
+*.pdb.gz.part
+*.pdb.gz.part.1
+*.pdb.gz.part.2
+*.pdb.gz.part.3
+*.pdb.gz.part.4
+*.pdb.gz.part.5
+
 # files from script downloads
 openfold3/resources/
 tests/test_data/sample_feats.pickle

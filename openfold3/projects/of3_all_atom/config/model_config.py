@@ -372,6 +372,7 @@ model_config = mlc.ConfigDict(
                 "gamma_min": 1.0,
                 "noise_scale": 1.003,
                 "step_scale": 1.5,
+                "deterministic": False,
             },
             "heads": {
                 "max_atoms_per_token": max_atoms_per_token,

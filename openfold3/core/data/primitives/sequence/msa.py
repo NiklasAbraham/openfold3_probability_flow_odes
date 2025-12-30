@@ -637,13 +637,15 @@ def extract_alignments_to_pair(
             if m is not None:
                 msa_arrays_to_pair_i.append(m)
 
-        msa_arrays_to_pair_cat = MsaArray.multi_concatenate(
-            msa_arrays=msa_arrays_to_pair_i,
-            axis=0,
-        )
+        # Only concatenate if we have at least one MSA array
+        if len(msa_arrays_to_pair_i) > 0:
+            msa_arrays_to_pair_cat = MsaArray.multi_concatenate(
+                msa_arrays=msa_arrays_to_pair_i,
+                axis=0,
+            )
 
-        if msa_arrays_to_pair_cat is not None and len(msa_arrays_to_pair_cat) > 1:
-            msa_arrays_to_pair[rep_id] = msa_arrays_to_pair_cat
+            if msa_arrays_to_pair_cat is not None and len(msa_arrays_to_pair_cat) > 1:
+                msa_arrays_to_pair[rep_id] = msa_arrays_to_pair_cat
 
     return msa_arrays_to_pair
 

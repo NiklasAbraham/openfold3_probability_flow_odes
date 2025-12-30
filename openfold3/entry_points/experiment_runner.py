@@ -282,6 +282,10 @@ class ExperimentRunner(ABC):
                 "gradient_clip_algorithm": "norm",
             }
         )
+        
+        # Enable deterministic mode for PyTorch Lightning if requested
+        if hasattr(self, '_deterministic_mode') and self._deterministic_mode:
+            trainer_args["deterministic"] = True
 
         return pl.Trainer(**trainer_args)
 
@@ -522,6 +526,7 @@ class InferenceExperimentRunner(ExperimentRunner):
         use_msa_server: bool = False,
         use_templates: bool = False,
         output_dir: Path | None = None,
+        deterministic: bool = False,
     ):
         super().__init__(experiment_config)
 
@@ -532,6 +537,9 @@ class InferenceExperimentRunner(ExperimentRunner):
         self.data_module_args = experiment_config.data_module_args
         self.seeds = experiment_config.experiment_settings.seeds
         self.output_writer_settings = experiment_config.output_writer_settings
+        
+        # Store deterministic mode flag for trainer configuration
+        self._deterministic_mode = False
 
         self.update_config_with_cli_args(
             num_diffusion_samples,
@@ -539,6 +547,7 @@ class InferenceExperimentRunner(ExperimentRunner):
             output_dir,
             use_msa_server,
             use_templates,
+            deterministic,
         )
 
     def set_num_diffusion_samples(self, num_diffusion_samples: int) -> None:
@@ -552,6 +561,25 @@ class InferenceExperimentRunner(ExperimentRunner):
         model_config = self.model_config
         model_config.update(update_dict)
 
+    def set_deterministic_mode(self, deterministic: bool) -> None:
+        update_dict = {
+            "architecture": {
+                "sample_diffusion": {"deterministic": deterministic}
+            }
+        }
+        model_config = self.model_config
+        model_config.update(update_dict)
+        
+        # Store flag for trainer configuration
+        self._deterministic_mode = deterministic
+        
+        # Enable PyTorch deterministic operations for CUDA reproducibility
+        if deterministic:
+            import torch
+            torch.backends.cudnn.deterministic = True
+            torch.backends.cudnn.benchmark = False
+            torch.use_deterministic_algorithms(True, warn_only=True)
+
     @cached_property
     def num_diffusion_samples(self) -> int:
         return self.model_config.architecture.shared.diffusion.no_full_rollout_samples
@@ -563,6 +591,7 @@ class InferenceExperimentRunner(ExperimentRunner):
         output_dir: Path | None,
         use_msa_server: bool = False,
         use_templates: bool = False,
+        deterministic: bool = False,
     ):
         """Updates configuration given command line args."""
         if output_dir:
@@ -581,6 +610,10 @@ class InferenceExperimentRunner(ExperimentRunner):
 
         if use_templates:
             self.experiment_config.experiment_settings.use_templates = True
+
+        if deterministic:
+            logger.info("Set deterministic mode to True")
+            self.set_deterministic_mode(True)
 
     @cached_property
     def use_msa_server(self) -> bool:

@@ -287,6 +287,7 @@ class SampleDiffusion(nn.Module):
         noise_scale: float,
         step_scale: float,
         diffusion_module: DiffusionModule,
+        deterministic: bool = False,
     ):
         """
         Args:
@@ -300,6 +301,8 @@ class SampleDiffusion(nn.Module):
                 Step scaling factor
             diffusion_module:
                 An instantiated DiffusionModule
+            deterministic:
+                If True, uses ODE-based deterministic sampling without stochastic noise
         """
         super().__init__()
         self.gamma_0 = gamma_0
@@ -307,6 +310,7 @@ class SampleDiffusion(nn.Module):
         self.noise_scale = noise_scale
         self.step_scale = step_scale
         self.diffusion_module = diffusion_module
+        self.deterministic = deterministic
 
     def forward(
         self,
@@ -360,19 +364,25 @@ class SampleDiffusion(nn.Module):
         )
 
         for tau, c_tau in enumerate(noise_schedule[1:]):
-            xl = centre_random_augmentation(xl=xl, atom_mask=atom_mask)
+            # Skip random augmentation in deterministic mode for reproducibility
+            if not self.deterministic:
+                xl = centre_random_augmentation(xl=xl, atom_mask=atom_mask)
 
-            gamma = self.gamma_0 if c_tau > self.gamma_min else 0
-
-            t = noise_schedule[tau] * (gamma + 1)
-
-            noise = (
-                self.noise_scale
-                * torch.sqrt(t**2 - noise_schedule[tau] ** 2)
-                * torch.randn_like(xl)
-            )
-
-            xl_noisy = xl + noise
+            if self.deterministic:
+                # Deterministic ODE mode: no churn, no per-step noise
+                gamma = 0.0
+                t = noise_schedule[tau]
+                xl_noisy = xl
+            else:
+                # Stochastic SDE mode: standard sampling with noise injection
+                gamma = self.gamma_0 if c_tau > self.gamma_min else 0
+                t = noise_schedule[tau] * (gamma + 1)
+                noise = (
+                    self.noise_scale
+                    * torch.sqrt(t**2 - noise_schedule[tau] ** 2)
+                    * torch.randn_like(xl)
+                )
+                xl_noisy = xl + noise
 
             xl_denoised = self.diffusion_module(
                 batch=batch,

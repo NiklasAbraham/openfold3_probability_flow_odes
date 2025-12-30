@@ -1,0 +1,71 @@
+{
+    "seeds": [
+        42
+    ],
+    "queries": {
+        "7cnx": {
+            "query_name": "7cnx",
+            "chains": [
+                {
+                    "molecule_type": "PROTEIN",
+                    "chain_ids": [
+                        "A",
+                        "C"
+                    ],
+                    "description": null,
+                    "sequence": "MLNSFKLSLQYILPKLWLTRLAGWGASKRAGWLTKLVIDLFVKYYKVDMKEAQKPDTASYRTFNEFFVRPLRDEVRPIDTDPNVLVMPADGVISQLGKIEEDKILQAKGHNYSLEALLAGNYLMADLFRNGTFVTTYLSPRDYHRVHMPCNGILREMIYVPGDLFSVNHLTAQNVPNLFARNERVICLFDTEFGPMAQILVGATIVGSIETVWAGTITPPREGIIKRWTWPAGENDGSVALLKGQEMGRFKLG",
+                    "non_canonical_residues": null,
+                    "smiles": null,
+                    "ccd_codes": null,
+                    "paired_msa_file_paths": [
+                        "/tmp/of3_colabfold_msas/paired/0138d0b3fd92c9620cf73919594e0c25929395a60753ad614b373c48b9719a8d/08f507e5b2b7a3497db17dc6aa267e170d931b82702ed76a88ad857034fa1a04.npz"
+                    ],
+                    "main_msa_file_paths": [
+                        "/tmp/of3_colabfold_msas/main/08f507e5b2b7a3497db17dc6aa267e170d931b82702ed76a88ad857034fa1a04.npz"
+                    ],
+                    "template_alignment_file_path": "/tmp/of3_template_data/template_cache/08f507e5b2b7a3497db17dc6aa267e170d931b82702ed76a88ad857034fa1a04.npz",
+                    "template_entry_chain_ids": [
+                        "7cnz_A",
+                        "7cnz_G"
+                    ],
+                    "sdf_file_path": null
+                },
+                {
+                    "molecule_type": "PROTEIN",
+                    "chain_ids": [
+                        "B",
+                        "D"
+                    ],
+                    "description": null,
+                    "sequence": "XTVINLFAPGKVNLVEQLESLSVTKIGQPLAVSTGHHHHHHG",
+                    "non_canonical_residues": null,
+                    "smiles": null,
+                    "ccd_codes": null,
+                    "paired_msa_file_paths": [
+                        "/tmp/of3_colabfold_msas/paired/0138d0b3fd92c9620cf73919594e0c25929395a60753ad614b373c48b9719a8d/1e0d5eeb7c5a6b94cf0d0c905b28909c6e7bc1e0f0445c07b762705f5be0ab25.npz"
+                    ],
+                    "main_msa_file_paths": [
+                        "/tmp/of3_colabfold_msas/main/1e0d5eeb7c5a6b94cf0d0c905b28909c6e7bc1e0f0445c07b762705f5be0ab25.npz"
+                    ],
+                    "template_alignment_file_path": "/tmp/of3_template_data/template_cache/1e0d5eeb7c5a6b94cf0d0c905b28909c6e7bc1e0f0445c07b762705f5be0ab25.npz",
+                    "template_entry_chain_ids": [
+                        "7cnx_B",
+                        "7cnz_F",
+                        "7cnw_B",
+                        "7cnx_D",
+                        "7cnz_D",
+                        "6l06_E",
+                        "6l07_K",
+                        "6l07_L",
+                        "6l07_O"
+                    ],
+                    "sdf_file_path": null
+                }
+            ],
+            "use_msas": true,
+            "use_paired_msas": true,
+            "use_main_msas": true,
+            "covalent_bonds": null
+        }
+    }
+}

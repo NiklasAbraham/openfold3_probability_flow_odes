@@ -103,6 +103,15 @@ class OpenFold3AllAtom(ModelRunner):
 
     def reseed(self, seed):
         pl.seed_everything(seed)
+        
+        # If deterministic mode is enabled, ensure CUDA operations are deterministic
+        if hasattr(self, 'config') and hasattr(self.config, 'architecture'):
+            sample_diffusion_config = self.config.architecture.get('sample_diffusion', {})
+            if sample_diffusion_config.get('deterministic', False):
+                import torch
+                torch.backends.cudnn.deterministic = True
+                torch.backends.cudnn.benchmark = False
+                torch.use_deterministic_algorithms(True, warn_only=True)
 
     def _setup_train_metrics(self):
         """Set up training loss and metric collection objects."""

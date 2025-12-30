@@ -1,0 +1,14 @@
+{
+    "avg_plddt": 75.9453353881836,
+    "gpde": 0.6194874048233032,
+    "iptm": 0.0,
+    "ptm": 0.6536644101142883,
+    "disorder": 0.0,
+    "has_clash": 0.0,
+    "sample_ranking_score": 0.13073287904262543,
+    "chain_ptm": {
+        "A": 0.6536644101142883
+    },
+    "chain_pair_iptm": {},
+    "bespoke_iptm": {}
+}

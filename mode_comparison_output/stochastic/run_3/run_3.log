@@ -1,0 +1,35 @@
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+WARNING:openfold3.core.data.tools.colabfold_msa_server:Using output directory: /tmp/of3_colabfold_msas for ColabFold MSAs.
+Submitting 1 sequences to the Colabfold MSA server for main MSAs...
+  0%|          | 0/150 [elapsed: 00:00 remaining: ?]SUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]COMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:03 remaining: 00:00]
+/home/nab/Niklas/openfold-3/openfold3/core/data/tools/colabfold_msa_server.py:331: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tar_gz.extractall(path)
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+No complexes found for paired MSA generation. Skipping...
+Preprocessing templates...
+/home/nab/miniforge3/envs/openfold3/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=42984) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting: |          | 0/? [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Seed set to 42
+/home/nab/miniforge3/envs/openfold3/lib/python3.13/site-packages/cutlass/library_defaults.py:40: FutureWarning: accessing cuda.__version__ is deprecated, please switch to use cuda.bindings.__version__ instead
+  from cuda import __version__
+<frozen importlib._bootstrap_external>:1325: FutureWarning: The cuda.cuda module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.driver module instead.
+<frozen importlib._bootstrap_external>:1325: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1325: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+/home/nab/miniforge3/envs/openfold3/lib/python3.13/site-packages/cutlass/backend/operation.py:35: FutureWarning: accessing cuda.__version__ is deprecated, please switch to use cuda.bindings.__version__ instead
+  from cuda import __version__, cuda
+/home/nab/miniforge3/envs/openfold3/lib/python3.13/site-packages/cutlass/backend/evt/backend/sm80_nodes.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x72cc5e3ae200>
+  @property
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:13<00:00,  0.08it/s]
+==================================================
+    PREDICTION SUMMARY (COMPLETE)    
+==================================================
+Total Queries Processed: 1
+  - Successful Queries:  1
+  - Failed Queries:      0
+==================================================
+
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:13<00:00,  0.08it/s]
+Removing empty log directory...
+Cleaning up MSA directories...
